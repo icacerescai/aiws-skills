@@ -1,0 +1,33 @@
+name: Skill checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validators:
+    name: validators
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13.11'
+      - name: Run every validator
+        run: |
+          set -e
+          for v in data-analysis data-science data-dictionary presentation-design data-engineering it-triad; do
+            python -B "evals/$v/validate.py"
+          done
+          python -B evals/data-dictionary/test_validator.py
+          python -B evals/it-triad/test_validate.py
