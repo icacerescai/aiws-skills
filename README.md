@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-Eight optional domain Skills for AI coding agents, in the [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md` whose frontmatter carries `name` and `description`). They were split out of [AIWS](https://github.com/icaceresc/aiws), a lightweight system for working with agents, so that AIWS stays small. They also work without it: any agent that reads Agent Skills can use them.
+Eight optional domain Skills for AI coding agents, in the [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md` whose frontmatter carries `name` and `description`). They were split out of [AIWS](https://github.com/icacerescai/aiws), a lightweight system for working with agents, so that AIWS stays small. They also work without it: any agent that reads Agent Skills can use them.
 
 | Skill | Use it for |
 |---|---|
@@ -22,7 +22,7 @@ Each Skill is a folder under [`skills/`](skills/). None of them grants permissio
 Copy the folders you want into the skills directory your agent reads, for example `.claude/skills/` (Claude Code) or `.agents/skills/` in a project, or the user-level equivalent:
 
 ```bash
-git clone https://github.com/icaceresc/aiws-skills
+git clone https://github.com/icacerescai/aiws-skills
 cp -r aiws-skills/skills/data-analysis .claude/skills/
 ```
 
